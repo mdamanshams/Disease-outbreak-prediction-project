@@ -3,7 +3,7 @@
 An end-to-end Machine Learning & Deep Learning web application that predicts potential disease outbreaks using **climate data** and **social/health news reports**.
 
 **Major Project — JNTU Hyderabad**  
-**Author:** Md. Aman Sham (22TP1A0556)
+**Author:** Md. Aman Shams (22TP1A0556)
 
 ---
 

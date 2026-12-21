@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Disease Outbreak Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1> AI-Driven Disease Outbreak Predictor</h1>
+            <p class="subtitle">Predict potential disease outbreaks using climate &amp; news data</p>
+        </header>
+
+        <form method="POST" action="/predict" id="predictForm">
+            <div class="form-group">
+                <label for="news_text"> Social News / Health Report</label>
+                <textarea id="news_text" name="news_text" rows="4"
+                    placeholder="e.g., Heavy rainfall in tropical region causes malaria and dengue surge..."></textarea>
+            </div>
+
+            <div class="grid">
+                <div class="form-group">
+                    <label for="temperature"> Temperature (°C)</label>
+                    <input type="number" id="temperature" name="temperature"
+                           step="0.1" min="-10" max="60" value="28" required>
+                </div>
+                <div class="form-group">
+                    <label for="humidity"> Humidity (%)</label>
+                    <input type="number" id="humidity" name="humidity"
+                           step="0.1" min="0" max="100" value="70" required>
+                </div>
+                <div class="form-group">
+                    <label for="rainfall"> Rainfall (mm)</label>
+                    <input type="number" id="rainfall" name="rainfall"
+                           step="0.1" min="0" max="1000" value="120" required>
+                </div>
+                <div class="form-group">
+                    <label for="wind_speed"> Wind Speed (km/h)</label>
+                    <input type="number" id="wind_speed" name="wind_speed"
+                           step="0.1" min="0" max="200" value="12" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="model"> Select Model</label>
+                <select id="model" name="model">
+                    <option value="nn">Neural Network (Recommended — 92% accuracy)</option>
+                    <option value="rf">Random Forest</option>
+                    <option value="dt">Decision Tree</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn"> Predict Outbreak</button>
+        </form>
+
+        {% if result %}
+        <div class="result-box">
+            <h2> Prediction Result</h2>
+            <div class="result-main">
+                <span class="disease-name">{{ result.disease | upper }}</span>
+                <span class="confidence">{{ result.confidence }}% confidence</span>
+            </div>
+            <p class="model-tag">Model: {{ result.model_used }}</p>
+
+            <h3>Top 3 Predictions</h3>
+            <ul class="top3">
+                {% for item in result.top3 %}
+                <li>
+                    <span>{{ item.disease | upper }}</span>
+                    <div class="bar">
+                        <div class="bar-fill" style="width: {{ item.probability }}%"></div>
+                    </div>
+                    <span>{{ item.probability }}%</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error-box">
+            <strong>Error:</strong> {{ error }}
+        </div>
+        {% endif %}
+
+        <footer>
+            <p>JNTU Hyderabad — Major Project | Md. Aman Sham (22TP1A0556)</p>
+        </footer>
+    </div>
+</body>
+</html>

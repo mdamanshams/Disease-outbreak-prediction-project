@@ -1,0 +1,26 @@
+[project]
+name = "pythonproject"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "mdamanshams", email = "mdamanshams@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "matplotlib>=3.11.2",
+    "nltk>=3.10.4",
+    "numpy>=2.4.6",
+    "pandas>=3.1.2",
+    "pandas-stubs~=3.1.2",
+    "requests>=2.34.2",
+    "seaborn>=0.13.2",
+]
+
+[project.scripts]
+pythonproject = "pythonproject:main"
+
+[build-system]
+requires = ["uv_build>=0.12.19,<0.13.0"]
+build-backend = "uv_build"

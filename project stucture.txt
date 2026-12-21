@@ -1,0 +1,26 @@
+disease_outbreak_prediction/
+│
+├── dataset/
+│   ├── news_data.csv
+│   ├── climate_data.csv
+│   ├── historical_outbreaks.csv
+│   └── combined_dataset.csv
+│
+├── models/
+│   ├── neural_network_model.h5
+│   ├── random_forest_model.pkl
+│   ├── decision_tree_model.pkl
+│   └── vectorizer.pkl
+│
+├── templates/
+│   └── index.html
+│
+├── static/
+│   └── style.css
+│
+├── scraper.py
+├── preprocess.py
+├── train_models.py
+├── app.py
+├── requirements.txt
+└── README.md
